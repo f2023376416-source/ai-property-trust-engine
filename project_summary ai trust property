@@ -1,0 +1,109 @@
+# AI Property Trust Engine (Lahore Edition) — Project Documentation
+
+The **AI Property Trust Engine** is a modern React + Vite application designed as a property risk-vigilance and verification platform for Lahore, Pakistan. Unlike standard real estate portals (Zameen, OLX, Graana) that help buyers *find* properties, this engine is designed to answer a single critical question: **"Should I trust this deal?"**
+
+---
+
+## 1. Directory & File Structure
+
+The application's codebase is structured as follows:
+
+```
+ai-property-trust-engine/
+├── index.html                   # HTML Entry point with Google Fonts (Outfit, Inter) and SEO tags
+├── package.json                 # Project dependencies (React 19, Vite 8, Lucide React, Oxlint)
+├── vite.config.js               # Vite configurations with standard React plugin
+├── src/
+│   ├── main.jsx                 # Application bootstrapping
+│   ├── App.jsx                  # Main container rendering the Dashboard
+│   ├── App.css                  # Core global styling defaults
+│   ├── index.css                # Primary glassmorphism design system stylesheets
+│   ├── components/
+│   │   ├── Dashboard.jsx        # Root container, handles header, stat banners, and active views
+│   │   ├── PropertyForm.jsx     # Handles Preset Database Selection and Custom Deal Form Submission
+│   │   ├── AnalysisPipeline.jsx # Renders progress indicator and simulated live console scans
+│   │   ├── RiskReport.jsx       # Renders trust index, price deviation gauges, document status, and broker stats
+│   │   └── Monetization.jsx     # Manages physical survey coordinates booking and mock subscription checkout
+│   └── services/
+│       ├── analyzer.js          # Core verification logic and Lahore neighborhood pricing database
+│       └── mockData.js          # Predefined database of 20 mock properties with diverse risk factors
+```
+
+---
+
+## 2. Core Engine Capabilities
+
+The application assesses properties across 5 key verification pillars in **[analyzer.js](file:///c:/Users/HP/Downloads/ai%20property%20trust%20engine/src/services/analyzer.js)**:
+
+1. **Market Price Audit**:
+   - Matches properties against typical market rates based on area (e.g., DHA Phase 8, Johar Town, Bahria Town) and plot size (e.g., 5 Marla, 10 Marla, 1 Kanal).
+   - Identifies inflation risk (overpriced deals) or distressed/litigated risks (suspiciously underpriced deals).
+2. **Document Checklist Validation**:
+   - Checks if required files exist based on location (DHA Transfer Letters vs. Registry Deeds for registry-system land).
+   - Simulates OCR scanning to flag alterations, illegal construction extensions, or stay orders (such as court cases).
+3. **Marketplace Authenticity & Image Duplication**:
+   - Scans and counts duplication across external listing databases (e.g., ghost listings advertised by multiple brokers).
+   - Uses simulated computer vision to check for stock photos or mismatched layout elevation images.
+4. **Geospatial & Boundary Verification**:
+   - Matches coordinates against Lahore Master Plans and Cantonment layouts to identify boundary anomalies or greenbelt overlaps.
+5. **Seller Credibility Index**:
+   - Evaluates the registered status of real estate agencies (LREA) and maps independent agent feedback scores.
+
+### Dynamic "8 Questions to Ask" Formulation
+Based on the exact risk flags triggered in the 5 pillars, the engine dynamically generates **8 tailored questions** that buyers should physically ask their brokers or societies before handing over earnest money (Token).
+
+---
+
+## 3. Features Implemented & Enhancements
+
+During this session, we added several core features and resolved linter/state-sync concerns:
+
+### 1. Code Cleanliness (Linter Cleanup)
+- Resolved **12 linter warnings** flagged by `oxlint`.
+- Removed all unused React imports (e.g., `HelpCircle`, `Calendar`, `Sparkles`, `ChevronRight`, `ShieldAlert`) and unused state handlers (`buyerEmail`, `setBuyerEmail`).
+- Optimized **[AnalysisPipeline.jsx](file:///c:/Users/HP/Downloads/ai%20property%20trust%20engine/src/components/AnalysisPipeline.jsx)**:
+  - Removed state duplication where `currentStep` and `logs` were updated inside `useEffect` blocks.
+  - Derived progress states and visible logs dynamically during render based on the main `progress` interval counter. This resolved React `set-state-in-effect` warnings and missing hook dependencies.
+
+### 2. Preset "Load & Edit" Custom Audits
+- Added a two-button layout on the **20 pre-loaded property preset cards** in the database tab:
+  - **Inspect Listing**: Begins the scan immediately.
+  - **Load & Edit**: Populates the manual custom form fields with all values from the selected preset and switches active tabs automatically to "Analyze Custom Deal".
+  - This allows users to tweak the asking price, add/remove legal documents, and submit their custom configurations to see how changes affect the final Trust Score.
+
+### 3. Interactive Pakistani Checkout Flow
+- Upgraded the subscriptions page in **[Monetization.jsx](file:///c:/Users/HP/Downloads/ai%20property%20trust%20engine/src/components/Monetization.jsx)** by replacing generic browser `alert()` popups with a secure checkout modal.
+- Supported localized payment channels:
+  - **Credit Card**: Simulates card number verification, expiry, and CVV checks.
+  - **EasyPaisa / JazzCash Mobile Wallets**: Captures mobile numbers and simulates push notification approvals on the user's phone.
+- Included an active subscription state tracker. When a plan is purchased, it marks it as "Active Plan" and disables the button across the plans list dynamically.
+- Styled checkout elements with smooth blur overlays and responsive inputs in **[index.css](file:///c:/Users/HP/Downloads/ai%20property%20trust%20engine/src/index.css)**.
+
+---
+
+## 4. Verification Logs
+
+### oxlint Linter Output
+```bash
+> ai-property-trust-engine@0.0.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 92ms on 10 files with 104 rules using 8 threads.
+```
+
+### Production Build Bundle Output
+```bash
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 1810 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.09 kB │ gzip:  0.58 kB
+dist/assets/index-Bjwwnqie.css   30.63 kB │ gzip:  6.36 kB
+dist/assets/index-D--DjTew.js   271.52 kB │ gzip: 82.34 kB
+
+✓ built in 2.89s
+```
+
+All functionalities have been verified using the browser subagent, confirming that the preset loading, editing, custom audits, subscription upgrades, and wallet checkout modal options execute and display correctly without runtime issues.
