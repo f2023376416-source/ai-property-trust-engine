@@ -10,6 +10,17 @@ export default function Dashboard() {
   const [viewState, setViewState] = useState("input"); // 'input', 'scanning', 'report', 'premium'
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [generatedReport, setGeneratedReport] = useState(null);
+  const [recentReports, setRecentReports] = useState(() => {
+    const saved = localStorage.getItem("antigravity_property_reports");
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        console.error("Failed to parse saved reports", e);
+      }
+    }
+    return [];
+  });
 
   // Stats bar mock values
   const stats = [
@@ -27,12 +38,27 @@ export default function Dashboard() {
   const handleAnalysisComplete = () => {
     const report = analyzeProperty(selectedProperty);
     setGeneratedReport(report);
+    
+    // Save to history
+    setRecentReports(prev => {
+      const filtered = prev.filter(r => r.propertyId !== report.propertyId);
+      const updated = [report, ...filtered].slice(0, 6);
+      localStorage.setItem("antigravity_property_reports", JSON.stringify(updated));
+      return updated;
+    });
+
     setViewState("report");
   };
 
   const handleSelectMock = (prop) => {
     setSelectedProperty(prop);
     setViewState("scanning");
+  };
+
+  const handleLoadSavedReport = (report) => {
+    setGeneratedReport(report);
+    setSelectedProperty(report);
+    setViewState("report");
   };
 
   return (
@@ -81,6 +107,34 @@ export default function Dashboard() {
                 <span className="f-badge"><BookOpen size={12} /> 8 Dynamic Questions</span>
               </div>
             </div>
+
+            {recentReports.length > 0 && (
+              <div className="history-history-card glass-card animate-fade-in">
+                <div className="history-header-row">
+                  <TrendingUp size={16} className="history-icon" />
+                  <h3>Your Recent Scans</h3>
+                </div>
+                <div className="history-grid">
+                  {recentReports.map((rep, idx) => (
+                    <div 
+                      key={rep.propertyId || idx} 
+                      className="history-item-bar"
+                      onClick={() => handleLoadSavedReport(rep)}
+                    >
+                      <div className="history-item-info">
+                        <span className="history-item-title">{rep.title}</span>
+                        <span className="history-item-meta">{rep.size} • {rep.location}</span>
+                      </div>
+                      <div className="history-item-score-col">
+                        <span className={`history-item-rating-badge ${rep.trustScore >= 80 ? "risk-low" : rep.trustScore >= 50 ? "risk-med" : "risk-high"}`}>
+                          {rep.trustScore}/100
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <PropertyForm 
               onSubmit={handlePropertySubmit}

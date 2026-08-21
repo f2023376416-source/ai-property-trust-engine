@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { 
   ShieldCheck, ShieldAlert, AlertTriangle, 
   MapPin, DollarSign, Layers, CheckCircle2, 
@@ -6,6 +6,7 @@ import {
   Calendar, User, Eye, Sparkles
 } from "lucide-react";
 import { formatPKR } from "../services/analyzer";
+import L from "leaflet";
 
 export default function RiskReport({ report, onBack, onTriggerPremium }) {
   const {
@@ -23,6 +24,52 @@ export default function RiskReport({ report, onBack, onTriggerPremium }) {
     riskRating,
     questions
   } = report;
+
+  const mapContainerRef = useRef(null);
+  const leafletMapInstance = useRef(null);
+
+  useEffect(() => {
+    if (mapContainerRef.current && !leafletMapInstance.current) {
+      delete L.Icon.Default.prototype._getIconUrl;
+      L.Icon.Default.mergeOptions({
+        iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+        iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+        shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png"
+      });
+
+      let lat = 31.4721;
+      let lng = 74.4532;
+
+      if (locationCheck.coordinates) {
+        const match = locationCheck.coordinates.match(/([0-9.]+)[^0-9.]+([0-9.]+)/);
+        if (match) {
+          lat = parseFloat(match[1]);
+          lng = parseFloat(match[2]);
+        }
+      }
+
+      leafletMapInstance.current = L.map(mapContainerRef.current, {
+        zoomControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false
+      }).setView([lat, lng], 14);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(leafletMapInstance.current);
+
+      L.marker([lat, lng]).addTo(leafletMapInstance.current);
+    }
+
+    return () => {
+      if (leafletMapInstance.current) {
+        leafletMapInstance.current.remove();
+        leafletMapInstance.current = null;
+      }
+    };
+  }, [locationCheck.coordinates]);
 
   // Determine styling based on Risk score
   let scoreColorClass = "score-low-risk"; // High Trust
@@ -263,6 +310,9 @@ export default function RiskReport({ report, onBack, onTriggerPremium }) {
               <div className={`status-alert-box ${locationCheck.status === "consistent" ? "consistent" : "warning"}`}>
                 {locationCheck.status === "consistent" ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}
                 <p>{locationCheck.message}</p>
+              </div>
+              <div className="report-map-wrapper" style={{ marginBottom: "16px" }}>
+                <div ref={mapContainerRef} style={{ height: "150px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.08)", zIndex: 1 }}></div>
               </div>
               <div className="check-details-list">
                 <div className="detail-line">
