@@ -1,0 +1,49 @@
+{
+  "title": "A Boy Discovers A Magical Robot Adventure",
+  "style": "3D animated storybook",
+  "duration": 20,
+  "characters": [
+    {
+      "name": "Ali",
+      "description": "12-year-old boy with a curious expression and a blue hoodie."
+    },
+    {
+      "name": "Rafiq",
+      "description": "small magical robot with glowing eyes and a silver body."
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "duration": 5,
+      "description": "Ali notices a glowing robot hidden in a quiet corner of the story world.",
+      "camera": "slow_zoom_in",
+      "emotion": "curiosity",
+      "dialogue": "What is this place?"
+    },
+    {
+      "id": 2,
+      "duration": 5,
+      "description": "The robot leads Ali through a moonlit street full of lantern light and wonder.",
+      "camera": "pan_right",
+      "emotion": "wonder",
+      "dialogue": "Follow me, Ali."
+    },
+    {
+      "id": 3,
+      "duration": 5,
+      "description": "Together they discover a shared purpose and a joyful moment of trust.",
+      "camera": "slow_zoom_out",
+      "emotion": "joy",
+      "dialogue": "We can help each other."
+    },
+    {
+      "id": 4,
+      "duration": 5,
+      "description": "A bright dawn reveals a hopeful future for their adventure.",
+      "camera": "cross_dissolve",
+      "emotion": "hope",
+      "dialogue": "Our adventure is only beginning."
+    }
+  ]
+}

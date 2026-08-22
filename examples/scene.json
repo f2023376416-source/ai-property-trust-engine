@@ -1,0 +1,49 @@
+{
+  "title": "The Robot of Lahore",
+  "style": "3D animated storybook",
+  "duration": 20,
+  "characters": [
+    {
+      "name": "Ali",
+      "description": "12-year-old boy in a blue hoodie"
+    },
+    {
+      "name": "Rafiq",
+      "description": "small magical robot with glowing eyes"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "duration": 5,
+      "description": "Ali discovers a glowing robot in an old library",
+      "camera": "slow_zoom_in",
+      "emotion": "curiosity",
+      "dialogue": "What is this place?"
+    },
+    {
+      "id": 2,
+      "duration": 5,
+      "description": "The robot leads Ali through a moonlit market",
+      "camera": "pan_right",
+      "emotion": "wonder",
+      "dialogue": "Follow me, Ali."
+    },
+    {
+      "id": 3,
+      "duration": 5,
+      "description": "Ali and the robot share their first magical moment",
+      "camera": "slow_zoom_out",
+      "emotion": "joy",
+      "dialogue": "We can help each other."
+    },
+    {
+      "id": 4,
+      "duration": 5,
+      "description": "A bright dawn reveals a hopeful future",
+      "camera": "cross_dissolve",
+      "emotion": "hope",
+      "dialogue": "Our adventure is only beginning."
+    }
+  ]
+}

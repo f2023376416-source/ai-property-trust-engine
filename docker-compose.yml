@@ -1,0 +1,16 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - frontend/.env.local
+    volumes:
+      - studio-data:/app/data
+      - studio-assets:/app/frontend/public/story-assets
+      - studio-renders:/app/frontend/public/story-renders
+
+volumes:
+  studio-data:
+  studio-assets:
+  studio-renders:
