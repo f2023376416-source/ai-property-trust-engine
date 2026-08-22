@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Story Animation Studio
 
 A lightweight, zero-training AI storytelling platform that turns a prompt into a short animated story using structured scene planning and CPU-based animation rendering.
@@ -6,23 +7,6 @@ A lightweight, zero-training AI storytelling platform that turns a prompt into a
 
 This repository now includes a working local MVP and deployment package:
 
-- Scene schema generation and validation
-- Story JSON export
-- Python-based animation engine
-- Prompt-derived scene keyframes with cinematic motion
-- MP4 render output from the submitted story plan
-- Optional local narration WAV generation with `pyttsx3`
-- Optional Hugging Face image generation with deterministic local fallback
-- Optional Hugging Face LLM story planning with validated JSON fallback
-- Production health endpoint and remote HF Space story-provider switch
-- Timed WebVTT subtitle generation
-- Filesystem-backed project persistence
-- Saved project detail pages with scene editing
-- Downloadable MP4 renders with narration muxed into the final video
-- Optional HeyGen avatar-video provider with job polling
-- Next.js frontend scaffold
-- Hugging Face-compatible backend stub
-- Docker deployment package and Hugging Face Space API
 
 ## Architecture
 
@@ -30,17 +14,6 @@ Browser → Next.js frontend → Python story pipeline → scene/narration/subti
 
 ## Project structure
 
-- `frontend/` — Next.js web app
-- `hf-space/` — FastAPI-based backend placeholder for Hugging Face integration
-- `animation_engine/` — Python rendering and scene logic
-- `assets/` — music, SFX, and fonts
-- `prompts/` — reusable AI prompts
-- `examples/` — sample scene JSON and generated output
-- `docs/` — project docs
-- `tests/` — validation and regression tests
-- `data/projects/` — local saved project manifests created at runtime
-- `docs/DEPLOYMENT.md` — deployment architecture and production checklist
-- `Dockerfile` / `docker-compose.yml` — container deployment for the complete local pipeline
 
 ## Quick start
 
@@ -72,13 +45,6 @@ For deployment, use `docs/DEPLOYMENT.md`. The full Python renderer and filesyste
 
 The following commands were run successfully in this environment:
 
-- `python -m pytest -q tests/test_animation_engine.py` → 2 passed
-- `python -m pytest -q` → 8 passed
-- `python -m animation_engine.render_video` → generated a real MP4 in `renders/demo_story.mp4`
-- `cd frontend && npm install --no-fund --no-audit && npm run build` → Next.js production build succeeds
-- `python animation_engine/story_pipeline.py --prompt "..." --assets-dir tmp/assets` → creates PNG, VTT, and narration assets
-- `HF_TOKEN=... python animation_engine/story_pipeline.py --prompt "..." --assets-dir tmp/assets` → requests model-generated scene images with local fallback
-- `HF_TOKEN=... python animation_engine/story_pipeline.py --prompt "..."` → requests an LLM-generated scene plan with local fallback
 
 ## Next roadmap
 
@@ -88,4 +54,21 @@ The following commands were run successfully in this environment:
 
 ## Notes
 
-This is an MVP / foundation build, not a full commercial text-to-video system. It follows the "AI for direction, CPU for motion" strategy described in the roadmap.
+=======
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+>>>>>>> origin/main

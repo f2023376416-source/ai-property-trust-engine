@@ -7,19 +7,18 @@ venv/
 .env
 .env.*
 !.env.example
-
-# Build/output
-.next/
 dist/
+dist-ssr/
+.next/
 build/
 out/
+
+# Generated output and local data
 *.mp4
 *.mov
 *.webm
 *.wav
 *.mp3
-
-# Generated/intermediate assets
 generated/
 renders/
 tmp/
@@ -28,7 +27,19 @@ data/projects/
 frontend/public/story-assets/
 frontend/public/story-renders/
 
-# IDE / OS
+# Logs and local tooling
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+vite.svg
+
+# IDE and OS
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
+*.suo
+*.sln
+*.sw?
