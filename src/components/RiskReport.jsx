@@ -61,6 +61,12 @@ export default function RiskReport({ report, onBack, onTriggerPremium }) {
       }).addTo(leafletMapInstance.current);
 
       L.marker([lat, lng]).addTo(leafletMapInstance.current);
+
+      setTimeout(() => {
+        if (leafletMapInstance.current) {
+          leafletMapInstance.current.invalidateSize();
+        }
+      }, 250);
     }
 
     return () => {

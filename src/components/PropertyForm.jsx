@@ -53,6 +53,8 @@ export default function PropertyForm({ onSubmit, onSelectMockListing }) {
   const [ocrProgress, setOcrProgress] = useState(0);
   const [ocrFeedback, setOcrFeedback] = useState("");
   const [ocrWarning, setOcrWarning] = useState(false);
+  const [ocrText, setOcrText] = useState("");
+  const [showRawOcr, setShowRawOcr] = useState(false);
 
   const updateLocationFromCoords = useCallback((lat, lng) => {
     let closest = neighborhoods[0];
@@ -101,6 +103,12 @@ export default function PropertyForm({ onSubmit, onSelectMockListing }) {
       });
 
       updateLocationFromCoords(initialLat, initialLng);
+
+      setTimeout(() => {
+        if (leafletMap.current) {
+          leafletMap.current.invalidateSize();
+        }
+      }, 250);
     }
 
     return () => {
@@ -134,6 +142,8 @@ export default function PropertyForm({ onSubmit, onSelectMockListing }) {
       });
       
       const text = result.data.text;
+      setOcrText(text);
+      setShowRawOcr(false);
       setOcrProcessing(false);
 
       const lowerText = text.toLowerCase();
@@ -555,6 +565,24 @@ export default function PropertyForm({ onSubmit, onSelectMockListing }) {
               {ocrFeedback && (
                 <div className={`ocr-feedback-box ${ocrWarning ? "warning" : "success"}`} style={{ background: ocrWarning ? "rgba(239, 68, 68, 0.05)" : "rgba(16, 185, 129, 0.05)", border: ocrWarning ? "1px solid rgba(239, 68, 68, 0.2)" : "1px solid rgba(16, 185, 129, 0.2)", borderRadius: "8px", padding: "12px", marginTop: "12px" }}>
                   <p style={{ fontSize: "0.8rem", color: ocrWarning ? "var(--danger)" : "var(--primary)", margin: 0 }}>{ocrFeedback}</p>
+                  
+                  {ocrText && (
+                    <div style={{ marginTop: "8px", borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "8px" }}>
+                      <button 
+                        type="button" 
+                        className="text-btn" 
+                        style={{ fontSize: "0.75rem", color: "var(--primary)", cursor: "pointer", background: "none", border: "none", padding: 0, textDecoration: "underline" }}
+                        onClick={() => setShowRawOcr(!showRawOcr)}
+                      >
+                        {showRawOcr ? "Hide Extracted Text" : "Show Extracted Text"}
+                      </button>
+                      {showRawOcr && (
+                        <pre style={{ fontSize: "0.7rem", color: "var(--text-muted)", background: "rgba(0,0,0,0.2)", padding: "8px", borderRadius: "4px", marginTop: "6px", whiteSpace: "pre-wrap", maxHeight: "100px", overflowY: "auto", fontFamily: "monospace" }}>
+                          {ocrText}
+                        </pre>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
               {uploadedDocs.length > 0 && (
