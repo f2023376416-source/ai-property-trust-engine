@@ -1,14 +1,12 @@
 import React, { useState } from "react";
 import { ShieldCheck, Check, Send, MapPin, Phone, Shield, CreditCard, X, Wallet } from "lucide-react";
 
-export default function Monetization({ onClose, property }) {
+export default function Monetization({ onClose, property, activeTier, onUpgrade }) {
   const [inspectionSubmitted, setInspectionSubmitted] = useState(false);
   const [buyerName, setBuyerName] = useState("");
   const [buyerPhone, setBuyerPhone] = useState("");
   const [inspectionDate, setInspectionDate] = useState("");
   const [notes, setNotes] = useState("");
-
-  const [activeTier, setActiveTier] = useState("Basic AI Scan");
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState("card"); // 'card', 'easypaisa', 'jazzcash'
   const [paymentSubmitted, setPaymentSubmitted] = useState(false);
@@ -448,8 +446,9 @@ export default function Monetization({ onClose, property }) {
                   type="button"
                   className="primary-btn w-full"
                   onClick={() => {
-                    setActiveTier(selectedPlan.name);
+                    onUpgrade(selectedPlan.name);
                     resetPaymentForm();
+                    onClose();
                   }}
                 >
                   Return to Dashboard
